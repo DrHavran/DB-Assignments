@@ -85,7 +85,7 @@ main {
 #content li {
     counter-increment: task;
     position: relative;
-    padding: 14px 52px 14px 52px;
+    padding: 14px 52px 14px 80px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -101,7 +101,7 @@ main {
 #content li::before {
     content: counter(task);
     position: absolute;
-    left: 14px;
+    left: 42px;
     top: 14px;
     width: 26px;
     height: 26px;
@@ -113,6 +113,22 @@ main {
     font-size: 0.8rem;
     font-weight: 700;
     border-radius: 50%;
+}
+
+.task-checkbox {
+    position: absolute;
+    top: 18px;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #22c55e;
+    cursor: pointer;
+}
+
+.completed .task-text {
+    text-decoration: line-through;
+    color: var(--muted);
 }
 
 .note-toggle,

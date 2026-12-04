@@ -1,10 +1,28 @@
 import { getSection } from "../data.js";
+import { isCompleted, setCompleted } from "../cookies.js";
 
 const params = new URLSearchParams(window.location.search);
 const sectionName = params.get("section");
 
 const title = document.getElementById("title");
 const content = document.getElementById("content");
+
+function createCheckbox(id, li) {
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "task-checkbox";
+    checkbox.setAttribute("aria-label", "Označit jako hotové");
+    checkbox.checked = isCompleted(id);
+
+    li.classList.toggle("completed", checkbox.checked);
+
+    checkbox.addEventListener("change", () => {
+        setCompleted(id, checkbox.checked);
+        li.classList.toggle("completed", checkbox.checked);
+    });
+
+    return checkbox;
+}
 
 function createLightbulb() {
     const btn = document.createElement("button");
@@ -60,6 +78,9 @@ function renderSection(container, section) {
             const note = typeof task === "string" ? null : task.note;
 
             const li = document.createElement("li");
+            const id = `${letter.replaceAll("🍬", "").trim()}${number}`;
+
+            li.appendChild(createCheckbox(id, li));
 
             const span = document.createElement("span");
             span.className = "task-text";
@@ -82,7 +103,7 @@ function renderSection(container, section) {
                 li.appendChild(noteEl);
             }
 
-            li.appendChild(createCopyButton(`${letter.replaceAll("🍬", "").trim()}${number} - ${text}`));
+            li.appendChild(createCopyButton(`${id} - ${text}`));
             number++;
 
             list.appendChild(li);

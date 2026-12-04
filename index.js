@@ -1,4 +1,5 @@
-import { getSectionNames } from "./data.js";
+import { getSectionNames, getSection } from "./data.js";
+import { isCompleted } from "./cookies.js";
 
 const grid = document.getElementById("grid");
 const status = document.getElementById("status");
@@ -28,10 +29,29 @@ function groupNames(names) {
     return groups;
 }
 
+async function isSectionCompleted(name) {
+    const section = await getSection(name);
+
+    for (const [letter, tasks] of Object.entries(section)) {
+        let number = 1;
+
+        for (const task of Object.values(tasks)) {
+            const id = `${letter.replaceAll("🍬", "").trim()}${number}`;
+
+            if (!isCompleted(id)) {
+                return false;
+            }
+
+            number++;
+        }
+    }
+
+    return true;
+}
+
 async function init() {
     try {
         const names = await getSectionNames();
-        status.remove();
         const groups = groupNames(names);
 
         const orderedLetters = [
@@ -61,11 +81,18 @@ async function init() {
                 const a = document.createElement("a");
                 a.href = `page/assignment.html?section=${encodeURIComponent(name)}`;
                 a.textContent = name;
+
+                if (await isSectionCompleted(name)) {
+                    a.classList.add("completed");
+                }
+
                 cards.appendChild(a);
             }
             section.appendChild(cards);
             grid.appendChild(section);
         }
+
+        status.remove();
     } catch (err) {
         status.textContent = "Nepodařilo se načíst data: " + err.message;
         status.classList.add("error");
@@ -73,3 +100,12 @@ async function init() {
 }
 
 init();
+
+window.addEventListener("pageshow", async () => {
+    for (const card of grid.querySelectorAll(".cards a")) {
+        card.classList.toggle(
+            "completed",
+            await isSectionCompleted(card.textContent)
+        );
+    }
+});
