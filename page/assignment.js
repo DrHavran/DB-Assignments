@@ -1,3 +1,4 @@
+
 import { getSection } from "../data.js";
 import { isCompleted, setCompleted } from "../cookies.js";
 
@@ -136,4 +137,11 @@ init();
 
 document.getElementById("back").addEventListener("click", () => {
     history.back();
+});
+
+document.getElementById("complete-all").addEventListener("click", () => {
+    content.querySelectorAll(".task-checkbox").forEach(checkbox => {
+        checkbox.checked = true;
+        checkbox.dispatchEvent(new Event("change"));
+    });
 });
