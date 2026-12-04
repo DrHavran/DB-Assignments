@@ -94,6 +94,10 @@ main {
     font-size: 0.98rem;
 }
 
+#content li:has(.note-toggle) {
+    padding-right: 84px;
+}
+
 #content li::before {
     content: counter(task);
     position: absolute;
@@ -111,7 +115,8 @@ main {
     border-radius: 50%;
 }
 
-.note-toggle {
+.note-toggle,
+.copy-toggle {
     position: absolute;
     top: 14px;
     right: 12px;
@@ -129,8 +134,13 @@ main {
     transition: color 0.15s ease, background 0.15s ease;
 }
 
+.note-toggle {
+    right: 44px;
+}
+
 .note-toggle:hover,
-.note-toggle.active {
+.note-toggle.active,
+.copy-toggle:hover {
     color: var(--accent);
     background: var(--accent-soft);
 }
@@ -145,4 +155,13 @@ main {
     color: var(--muted);
     line-height: 1.55;
     font-style: italic;
+}
+
+.copy-toggle.copied svg {
+    animation: copy-jump 0.3s ease;
+}
+
+@keyframes copy-jump {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
 }
