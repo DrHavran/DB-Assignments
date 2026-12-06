@@ -162,7 +162,7 @@ async function init() {
 init();
 
 document.getElementById("back").addEventListener("click", () => {
-    history.back();
+    window.location.href = "../index.html";
 });
 
 document.getElementById("complete-all").addEventListener("click", () => {
