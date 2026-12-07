@@ -1,15 +1,14 @@
-const COOKIE_MAX_AGE = 60 * 60 * 24 * 365 * 100; // 100 years ("forever")
+const PREFIX = "assignment_";
 
 export function isCompleted(id) {
-    return document.cookie
-        .split("; ")
-        .includes(`assignment_${id}=1`);
+    return localStorage.getItem(PREFIX + id) === "1";
 }
 
 export function setCompleted(id, completed) {
+    const key = PREFIX + id;
     if (completed) {
-        document.cookie = `assignment_${id}=1; max-age=${COOKIE_MAX_AGE}; path=/`;
+        localStorage.setItem(key, "1");
     } else {
-        document.cookie = `assignment_${id}=; max-age=0; path=/`;
+        localStorage.removeItem(key);
     }
 }
