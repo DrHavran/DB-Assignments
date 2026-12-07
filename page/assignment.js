@@ -1,5 +1,4 @@
-
-import { getSection } from "../data.js";
+import { getSection, getSectionNames } from "../data.js";
 import { isCompleted, setCompleted } from "../cookies.js";
 
 const params = new URLSearchParams(window.location.search);
@@ -113,6 +112,32 @@ function renderSection(container, section) {
     }
 }
 
+async function initNavigation() {
+    const sections = await getSectionNames();
+    const index = sections.indexOf(sectionName);
+
+    const previous = document.getElementById("previous");
+    const next = document.getElementById("next");
+
+    if (index > 0) {
+        previous.disabled = false;
+        previous.textContent = `← Předchozí (${sections[index - 1]})`;
+
+        previous.addEventListener("click", () => {
+            window.location.search = `?section=${encodeURIComponent(sections[index - 1])}`;
+        });
+    }
+
+    if (index >= 0 && index < sections.length - 1) {
+        next.disabled = false;
+        next.textContent = `Další (${sections[index + 1]}) →`;
+
+        next.addEventListener("click", () => {
+            window.location.search = `?section=${encodeURIComponent(sections[index + 1])}`;
+        });
+    }
+}
+
 async function init() {
     if (!sectionName) {
         title.textContent = "Chybí parametr 'section' v URL";
@@ -128,6 +153,7 @@ async function init() {
             return;
         }
         renderSection(content, section);
+        await initNavigation();
     } catch (err) {
         content.textContent = "Nepodařilo se načíst data: " + err.message;
     }
@@ -136,7 +162,7 @@ async function init() {
 init();
 
 document.getElementById("back").addEventListener("click", () => {
-    history.back();
+    window.location.href = "../index.html";
 });
 
 document.getElementById("complete-all").addEventListener("click", () => {
